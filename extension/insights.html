@@ -16,13 +16,13 @@
     </header>
     <main class="wrap">
       <nav>
-        <a href="#usage">Usage history</a><a href="#costs">Costs & renewals</a>
+        <a href="#costs">Costs & renewals</a><a href="#usage">Usage history</a>
       </nav>
       <div id="empty" hidden>
         Choose your providers to start tracking. The first successful refresh
         starts your history.
       </div>
-      <section id="usage">
+      <section id="usage" hidden>
         <div class="flex">
           <h1>Usage history</h1>
           <select id="range" aria-label="History range">
@@ -87,9 +87,44 @@
       <section id="costs" hidden>
         <div class="flex">
           <h1>Costs & renewals</h1>
+          <label class="display"
+            >Show totals in
+            <select id="displayCurrency" aria-label="Display currency"></select
+          ></label>
           <button id="edit">Edit plans</button>
         </div>
         <div class="cards" id="cards"></div>
+        <div class="panel" id="fxPanel" hidden>
+          <div class="flex">
+            <b id="ratePairs"></b><button id="overrides">Edit rates</button
+            ><button id="refreshRates">Refresh rates</button>
+          </div>
+          <div class="flex fxinfo">
+            <span id="rateStatus" aria-live="polite"></span
+            ><a
+              href="https://www.exchangerate-api.com"
+              target="_blank"
+              rel="noreferrer"
+              >Rates by ExchangeRate-API</a
+            ><label
+              ><input type="checkbox" id="autoRates" /> Daily updates</label
+            >
+          </div>
+        </div>
+        <dialog id="rateEditor">
+          <form id="rateForm">
+            <h2>Set your own exchange rate</h2>
+            <p>
+              Enter the rate your card uses for each pair. Leave a field blank
+              to use the daily reference rate.
+            </p>
+            <div id="overrideFields"></div>
+            <div class="actions">
+              <button id="closeRates" type="button">Cancel</button
+              ><button class="primary">Save rates</button>
+            </div>
+          </form>
+        </dialog>
         <div class="panel">
           <h2>Subscription breakdown</h2>
           <p>
@@ -101,7 +136,8 @@
               <thead>
                 <tr>
                   <th>Provider</th>
-                  <th>Per month</th>
+                  <th>Original bill</th>
+                  <th id="convertedHead">Per month</th>
                   <th>Avg. used</th>
                   <th>Est. unused / mo</th>
                   <th>Next renewal</th>
@@ -130,8 +166,8 @@
           <form id="plans">
             <h2>Edit plans</h2>
             <p>
-              Use your actual payments. Each currency is totaled separately. All
-              fields are optional.
+              Use your actual payments. Choose the currency shown on each bill.
+              All fields are optional.
             </p>
             <div id="fields"></div>
             <div class="actions">
@@ -148,6 +184,8 @@
     </main>
     <script src="core.js"></script>
     <script src="metrics.js"></script>
+    <script src="rates.js"></script>
     <script src="insights.js"></script>
+    <script src="conversion.js"></script>
   </body>
 </html>

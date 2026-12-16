@@ -171,7 +171,8 @@ function usage() {
   }
 }
 function finances() {
-  const totals = new Map(),
+  const items = [],
+    target = displayCurrency(),
     cards = $("#cards"),
     rows = $("#breakdown"),
     reminders = $("#reminders");
@@ -182,55 +183,28 @@ function finances() {
     const { mean, cycles } = cycleStats(historyFor(i), now, 90);
     const monthly = monthlyPrice(plan),
       unused = unusedValue(plan, mean);
-    if (monthly != null) {
-      const t = totals.get(c) || { total: 0, unused: 0, n: 0, covered: 0 };
-      t.total += monthly;
-      t.n++;
-      if (unused != null) {
-        t.unused += unused;
-        t.covered++;
-      }
-      totals.set(c, t);
-    }
+    if (monthly != null) items.push({ c, monthly, unused });
+    const rate = multiplier(c, target, currentRates(), data.manualRates);
+    const bill =
+      monthly == null
+        ? "—"
+        : money(plan.amount, c) + (plan.term === "year" ? " / yr" : " / mo");
     cells(
       rows,
       sites[i][0],
-      money(monthly, c),
+      bill,
+      money(monthly == null || !rate ? null : monthly * rate, target),
       mean == null
         ? "—"
         : pct(mean) +
             " · " +
             cycles.length +
             (cycles.length === 1 ? " cycle" : " cycles"),
-      money(unused, c),
+      money(unused == null || !rate ? null : unused * rate, target),
       plan.renewal || "—",
     );
   }
-  for (const [c, t] of totals) {
-    const card = add(cards, "div", "Monthly cost");
-    card.className = "card";
-    add(card, "strong", money(t.total, c));
-    add(
-      card,
-      "div",
-      t.covered
-        ? money(t.unused, c) + " estimated unused / mo"
-        : "Waiting for completed cycles",
-    );
-    add(
-      card,
-      "small",
-      "Estimate covers " + t.covered + " of " + t.n + " priced plans",
-    );
-  }
-  if (!totals.size) {
-    const card = add(
-      cards,
-      "div",
-      "Add a monthly or annual price with Edit plans to see your monthly spend.",
-    );
-    card.className = "card";
-  }
+  drawTotals(items);
   const due = upcoming(data, ids, now);
   if (!due.length)
     add(reminders, "p", "No renewals due in the next seven days.");
@@ -271,36 +245,7 @@ function editPlans() {
     const currency = control(
       "Currency",
       "currency",
-      [
-        "USD",
-        "INR",
-        "EUR",
-        "GBP",
-        "CAD",
-        "AUD",
-        "JPY",
-        "BRL",
-        "SGD",
-        "CHF",
-        "NZD",
-        "MXN",
-        "ZAR",
-        "AED",
-        "CNY",
-        "HKD",
-        "KRW",
-        "SEK",
-        "NOK",
-        "DKK",
-        "PLN",
-        "IDR",
-        "PHP",
-        "MYR",
-        "TRY",
-        "TWD",
-        "THB",
-        "ILS",
-      ].map((c) => [c, c]),
+      currencies.map((c) => [c, c]),
     );
     if (!p.currency)
       currency.value = navigator.language === "en-IN" ? "INR" : "USD";
@@ -342,7 +287,7 @@ $("#plans").onsubmit = async (e) => {
   await load();
 };
 function show() {
-  const costs = location.hash === "#costs";
+  const costs = location.hash !== "#usage";
   $("#empty").hidden = !!ids.length;
   $("#usage").hidden = costs || !ids.length;
   $("#costs").hidden = !costs || !ids.length;
@@ -385,4 +330,10 @@ setInterval(() => {
   now = Date.now();
   show();
 }, 60000);
-load();
+window.addEventListener(
+  "DOMContentLoaded",
+  () => {
+    load();
+  },
+  { once: true },
+);

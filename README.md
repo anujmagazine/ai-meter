@@ -74,10 +74,12 @@ History starts with your first successful refresh on this version. AI Meter keep
 
 ### Costs and renewals
 
-1. Open **Insights → Costs & renewals → Edit plans**.
+1. Open **Insights**. **Costs & renewals** opens first. Select **Edit plans**.
 2. Enter each price, currency, monthly or annual billing interval and next payment date. Leave unknown prices blank. Renewal dates can be entered independently. Click **Save plans**.
-3. Review totals by currency. Annual prices are divided by 12. Quota reset dates and billing dates are independent.
+3. Choose **Show totals in** for a single monthly and annual total. The default is the first priced plan’s currency. Original bills stay visible. Annual prices are divided by 12. Full precision is kept until display. Quota reset dates and billing dates are independent.
 4. Check the toolbar popup for reminders starting seven days before renewal. **Mark renewed** moves the local date forward one billing period. It never initiates a payment. No browser notifications are sent.
+
+When conversion is needed, AI Meter checks [ExchangeRate-API](https://www.exchangerate-api.com) for a daily USD-based reference table while the costs tab is open. This is a dated estimate. The actual card rate and fees may differ. **Refresh rates** checks on demand. Turn off **Daily updates** to pause automatic requests. **Edit rates** overrides a currency pair until you clear the field. When offline, the last available rate and its publication time stay visible. Without a rate for every priced plan, the combined total stays blank.
 
 For example, a $120 annual plan costs $10 per month. If the average usage across qualifying cycles in the last 90 days is 60%, the estimated unused share is $4 per month. The dashboard shows how many priced plans have enough data. This estimate assumes a proportional relationship between cost and quota, uses the current price and may miss activity close to reset. Bundled benefits and the value of individual tasks can matter more than usage. No usage data means no estimate.
 
@@ -106,6 +108,6 @@ Uncheck a provider to revoke its optional site permission and remove its saved r
 
 AI Meter runs its analytics locally with no telemetry or backend. It stores readings and preferences locally in Chrome. The provider sites receive normal signed-in visits. See [Privacy and permissions](PRIVACY.md) before enabling a site.
 
-Developers can clone this repository and load the `extension` folder directly. Run `node --test tests/colors.cjs tests/five.cjs tests/metrics.cjs` with Node.js 22 or newer. See [Contributing](CONTRIBUTING.md) for fixture tests and a manual test checklist.
+Developers can clone this repository and load the `extension` folder directly. Run `node --test tests/colors.cjs tests/five.cjs tests/metrics.cjs tests/rates.cjs` with Node.js 22 or newer. See [Contributing](CONTRIBUTING.md) for fixture tests and a manual test checklist.
 
 Released under the [MIT License](LICENSE). This community project is independent of the listed providers.

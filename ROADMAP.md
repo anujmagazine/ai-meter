@@ -2,11 +2,12 @@
 
 **Make the most of every AI subscription.**
 
-## In v0.6.0
+## Released
 
 | Milestone | What you can do |
 | --- | --- |
 | v0.5.0 · Analytics | Inspect usage by day, review individual readings and compare completed cycles. Included in the v0.6.0 release. |
+| v0.6.1 · Currency conversion | Open Costs & renewals first. Compare original bills in one currency using daily or manual rates. |
 | v0.6.0 · Financial insights | Enter costs, estimate the share associated with unused capacity and review upcoming renewals inside AI Meter. |
 
 ## Next · v0.7.0 · What could I do with the time left?

@@ -168,7 +168,7 @@ $("#period").onchange = (e) =>
 $("#providers").onclick = () => chrome.runtime.openOptionsPage();
 const insights = (hash) =>
   chrome.tabs.create({ url: chrome.runtime.getURL("insights.html") + hash });
-$("#insights").onclick = () => insights("#usage");
+$("#insights").onclick = () => insights("#costs");
 $("#due").onclick = () => insights("#costs");
 chrome.permissions.onAdded.addListener(update);
 chrome.permissions.onRemoved.addListener(update);

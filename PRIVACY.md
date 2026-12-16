@@ -2,6 +2,10 @@
 
 AI Meter runs in Chrome. There is no AI Meter server, analytics service or remote script. Each provider still receives ordinary page requests from your signed-in browser, and those visits can appear in browser history or organizational logs.
 
+## Currency conversion
+
+When a conversion is needed, Costs & renewals makes a public request to [ExchangeRate-API](https://www.exchangerate-api.com) for the same USD-based table for all users. The service receives network information such as your IP address. AI Meter omits credentials and the referrer and sends no plan prices, selected currencies, account details or usage. Rates, the display currency and manual overrides are saved locally. Disable **Daily updates** to pause automatic requests. **Refresh rates** still works on demand.
+
 ## Permissions
 
 - **Optional site access** is requested separately for chatgpt.com, claude.ai, gemini.google.com, grok.com and copilot.cloud.microsoft. Chrome grants access at the site level. The readers check for the configured dashboard URL before extracting a meter. Enable only sites you trust the extension to access.

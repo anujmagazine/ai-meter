@@ -248,3 +248,53 @@ footer {
     font-size: 23px;
   }
 }
+
+.display {
+  margin-left: auto;
+}
+.display select {
+  margin-left: 5px;
+}
+.display + #edit {
+  margin-left: 0;
+}
+#fxPanel {
+  padding: 14px 22px;
+}
+#ratePairs {
+  color: #00594b;
+  flex: 1;
+}
+#fxPanel button {
+  font-size: 13px;
+  padding: 6px 10px;
+}
+.fxinfo {
+  font-size: 13px;
+  color: #50656d;
+  margin-top: 6px;
+}
+.fxinfo a {
+  color: #15715e;
+}
+.fxinfo input {
+  display: inline;
+  vertical-align: middle;
+  accent-color: #007858;
+}
+#rateEditor {
+  max-width: 540px;
+}
+#overrideFields {
+  display: flex;
+  gap: 18px;
+  flex-wrap: wrap;
+  margin: 18px 0;
+}
+#breakdown td {
+  font-size: 13px;
+}
+#breakdown td:nth-child(3) {
+  font-weight: 650;
+  color: #02684e;
+}

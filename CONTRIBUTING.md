@@ -7,7 +7,7 @@ Load the `extension` directory directly in Chrome using the [setup instructions]
 - `worker.js` owns tab lifetime, alarms, caching and the toolbar badge.
 - `providers.*` manages site permissions. `popup.*` and `style.css` render the toolbar view.
 
-Use Node.js 22 or newer and run `node --test tests/colors.cjs tests/five.cjs tests/metrics.cjs`. The tests simulate dashboards and Chrome APIs. They do not sign in or verify live provider behavior.
+Use Node.js 22 or newer and run `node --test tests/colors.cjs tests/five.cjs tests/metrics.cjs tests/rates.cjs`. The tests simulate dashboards and Chrome APIs. They do not sign in or verify live provider behavior.
 
 ## Before a pull request
 
