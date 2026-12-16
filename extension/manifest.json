@@ -1,0 +1,27 @@
+{
+  "manifest_version": 3,
+  "name": "AI Meter",
+  "version": "0.3.0",
+  "description": "Track weekly and monthly capacity across five signed-in AI dashboards.",
+  "permissions": ["alarms", "storage", "scripting"],
+  "background": {
+    "service_worker": "worker.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "AI Meter"
+  },
+  "icons": {
+    "16": "16.png",
+    "48": "48.png",
+    "128": "128.png"
+  },
+  "optional_host_permissions": [
+    "https://chatgpt.com/*",
+    "https://claude.ai/*",
+    "https://gemini.google.com/*",
+    "https://grok.com/*",
+    "https://copilot.cloud.microsoft/*"
+  ],
+  "options_page": "providers.html"
+}

@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>AI Meter · Providers</title>
+    <link rel="stylesheet" href="providers.css" />
+  </head>
+  <body>
+    <main>
+      <header>
+        <img src="48.png" width="36" height="36" alt="" />AI Meter
+      </header>
+      <h1>Choose your providers</h1>
+      <p>
+        Sign in on each site in this Chrome profile first. Turn on the
+        dashboards you want to track. Chrome asks for access to each site
+        separately.
+      </p>
+      <div id="rows"></div>
+      <p>
+        Refresh opens temporary tabs, reads usage and saves results locally.
+        Checks run hourly by default. Change the interval or pause them in the
+        toolbar popup.
+      </p>
+      <button id="sync" disabled>Refresh selected providers</button>
+      <p id="status" role="status">Select a provider to get started.</p>
+      <aside>
+        Pin AI Meter from Chrome’s Extensions menu to see the results. Return
+        here through <b>Providers</b> in the popup.
+      </aside>
+    </main>
+    <script src="core.js"></script>
+    <script src="providers.js"></script>
+  </body>
+</html>

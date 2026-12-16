@@ -1,0 +1,14 @@
+# Privacy and permissions
+
+AI Meter runs in Chrome. There is no AI Meter server, analytics service or remote script. Each provider still receives ordinary page requests from your signed-in browser, and those visits can appear in browser history or organizational logs.
+
+## Permissions
+
+- **Optional site access** is requested separately for chatgpt.com, claude.ai, gemini.google.com, grok.com and copilot.cloud.microsoft. Chrome grants access at the site level. The readers check for the configured dashboard URL before extracting a meter. Enable only sites you trust the extension to access.
+- **Scripting** lets a reader inspect rendered page text and accessibility attributes. Copilot also requires opening the work account’s settings menu and Usage dialog. The reader can encounter other text on the page while finding a quota row. It returns numeric usage and reset information. It does not save page contents, conversations, cookies or credentials.
+- **Storage** keeps the most recent reading per provider, reset times, sync results and timer preferences in the local Chrome profile. There is no separate account or cloud sync. Anyone using the same profile may see these values.
+- **Alarms** schedules checks. Chrome’s tab and window APIs open temporary inactive tabs in a regular window. Selecting a temporary tab can leave it open. Dashboard links open visible tabs. Opening Grok’s usage page can also refresh its row when auto-refresh is off.
+
+Turn off scheduled refresh in the popup. Use **Providers** to revoke individual sites. Uninstalling removes the extension and its local storage. Browser history is separate. After a sign-in change, check the source dashboard and refresh before relying on a reading.
+
+For work accounts, check your organization’s browser and data policies. Do not post private account information in issues.

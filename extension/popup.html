@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>AI Meter</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <img src="48.png" width="31" height="31" alt="" />
+      <h1>AI Meter</h1>
+      <button id="providers">Providers</button
+      ><button id="refresh">↻ &nbsp;Refresh</button>
+    </header>
+    <section aria-live="polite">
+      <small id="eyebrow">AI CAPACITY</small>
+      <h2 id="title">Checking for readings…</h2>
+      <div id="hint"></div>
+    </section>
+    <div class="line labels">
+      <b>CAPACITY REMAINING</b><span id="stamp"></span>
+    </div>
+    <main></main>
+    <template
+      ><article>
+        <div class="line">
+          <a target="_blank" rel="noopener"></a><span class="status"></span
+          ><span class="session"></span><strong></strong>
+        </div>
+        <div class="track"><div></div></div>
+        <div class="line meta"><span></span><span></span></div></article
+    ></template>
+    <footer>
+      <div class="line">
+        <label for="period">Auto-refresh</label
+        ><select id="period">
+          <option value="0">Off</option>
+          <option value="15">Every 15 min</option>
+          <option value="30">Every 30 min</option>
+          <option value="60" selected>Hourly</option>
+          <option value="180">Every 3 hours</option></select
+        ><span id="next"></span>
+      </div>
+      <div id="log"></div>
+      <details>
+        <summary>How the colors work</summary>
+        <p>
+          Red means at least 25% remains with 24 hours or less to go. Otherwise
+          we compare the percentage of quota left with the percentage of the
+          weekly or monthly cycle left.
+        </p>
+        <p>
+          Orange means at least 15 percentage points more quota than time
+          remains. Blue means at least 15 points less. Green means the
+          difference is smaller. Gray means unavailable, expired or exhausted.
+          Hover a label for details.
+        </p>
+        <p>
+          Refresh opens temporary inactive tabs. Data stays local. ChatGPT Work
+          excludes ordinary chats. Grok shows the grok.com meter. Copilot Work
+          shows the work account’s credit meter. Monthly pacing assumes local
+          midnight on the reset date. Microsoft may delay usage updates. Times
+          follow your browser clock. Hover a session to see its reset.
+        </p>
+      </details>
+    </footer>
+    <script src="core.js"></script>
+    <script src="popup.js"></script>
+  </body>
+</html>
