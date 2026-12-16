@@ -145,10 +145,14 @@ const ctx = vm.createContext({
   importScripts: () => {},
 });
 chrome.tabs.onUpdated = event("updated");
-vm.runInContext(read("core.js") + "\n" + read("worker.js"), ctx);
+vm.runInContext(
+  read("core.js") + "\n" + read("metrics.js") + "\n" + read("worker.js"),
+  ctx,
+);
 (async () => {
   await signals.setup();
   assert.equal(data.count, 5);
+  for (let i = 0; i < 5; i++) assert.equal(data["history" + i].length, 1);
   assert.equal(data.period, 60);
   assert.deepEqual(Object.keys(tabs), []);
   assert.deepEqual(

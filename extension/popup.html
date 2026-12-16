@@ -9,6 +9,7 @@
     <header>
       <img src="48.png" width="31" height="31" alt="" />
       <h1>AI Meter</h1>
+      <button id="insights">Insights</button>
       <button id="providers">Providers</button
       ><button id="refresh">↻ &nbsp;Refresh</button>
     </header>
@@ -20,6 +21,7 @@
     <div class="line labels">
       <b>CAPACITY REMAINING</b><span id="stamp"></span>
     </div>
+    <button id="due" hidden></button>
     <main></main>
     <template
       ><article>
@@ -65,6 +67,7 @@
       </details>
     </footer>
     <script src="core.js"></script>
+    <script src="metrics.js"></script>
     <script src="popup.js"></script>
   </body>
 </html>

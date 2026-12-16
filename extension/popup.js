@@ -23,6 +23,15 @@ function render(d, enabled) {
     period = d.period ?? 60,
     busy = d.started && now - d.started < 145000;
   $("#refresh").disabled = !!busy || !enabled.length;
+  const due = upcoming(d, enabled, now);
+  $("#due").hidden = !due.length;
+  if (due.length)
+    $("#due").textContent =
+      sites[due[0].i][0] +
+      " · " +
+      dueLabel(due[0].days) +
+      (due.length > 1 ? " · +" + (due.length - 1) : "") +
+      "   →";
   $("#refresh").textContent = busy
     ? "Checking " + d.done + "/" + enabled.length
     : "↻  Refresh";
@@ -136,12 +145,31 @@ function render(d, enabled) {
   });
 }
 async function update() {
-  render(await chrome.storage.local.get(null), await enabledProviders());
+  render(
+    await chrome.storage.local.get([
+      "period",
+      "started",
+      "done",
+      "next",
+      "notice",
+      "scheduled",
+      "scheduledCount",
+      "scheduledTotal",
+      "last",
+      "reason",
+      ...sites.flatMap((_, i) => [String(i), "plan" + i]),
+    ]),
+    await enabledProviders(),
+  );
 }
 $("#refresh").onclick = () => chrome.runtime.sendMessage({ refresh: true });
 $("#period").onchange = (e) =>
   chrome.runtime.sendMessage({ period: +e.target.value });
 $("#providers").onclick = () => chrome.runtime.openOptionsPage();
+const insights = (hash) =>
+  chrome.tabs.create({ url: chrome.runtime.getURL("insights.html") + hash });
+$("#insights").onclick = () => insights("#usage");
+$("#due").onclick = () => insights("#costs");
 chrome.permissions.onAdded.addListener(update);
 chrome.permissions.onRemoved.addListener(update);
 chrome.storage.onChanged.addListener(update);

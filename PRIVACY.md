@@ -6,8 +6,10 @@ AI Meter runs in Chrome. There is no AI Meter server, analytics service or remot
 
 - **Optional site access** is requested separately for chatgpt.com, claude.ai, gemini.google.com, grok.com and copilot.cloud.microsoft. Chrome grants access at the site level. The readers check for the configured dashboard URL before extracting a meter. Enable only sites you trust the extension to access.
 - **Scripting** lets a reader inspect rendered page text and accessibility attributes. Copilot also requires opening the work account’s settings menu and Usage dialog. The reader can encounter other text on the page while finding a quota row. It returns numeric usage and reset information. It does not save page contents, conversations, cookies or credentials.
-- **Storage** keeps the most recent reading per provider, reset times, sync results and timer preferences in the local Chrome profile. There is no separate account or cloud sync. Anyone using the same profile may see these values.
+- **Storage** keeps each provider’s latest reading, reset times, sync results, timer preferences and optional prices, currencies, billing intervals and renewal dates in the local Chrome profile. There is no separate account or cloud sync. Anyone using the same profile may see these values.
 - **Alarms** schedules checks. Chrome’s tab and window APIs open temporary inactive tabs in a regular window. Selecting a temporary tab can leave it open. Dashboard links open visible tabs. Opening Grok’s usage page can also refresh its row when auto-refresh is off.
+
+Usage history includes timestamps, percent used and reset times. The chart covers up to 180 days. Older entries are pruned when new readings are saved for that provider. Use **Insights → Clear history** to remove all samples. Disabling a provider deletes its saved readings and plan details. There is no billing integration or access to payment information beyond what you enter.
 
 Turn off scheduled refresh in the popup. Use **Providers** to revoke individual sites. Uninstalling removes the extension and its local storage. Browser history is separate. After a sign-in change, check the source dashboard and refresh before relying on a reading.
 

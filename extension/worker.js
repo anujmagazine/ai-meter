@@ -1,8 +1,14 @@
-importScripts("core.js");
+importScripts("core.js", "metrics.js");
 const db = chrome.storage.local,
   alarm = "sync";
 const pause = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 let running;
+async function saveReading(i, value, extra = {}) {
+  if (!(await enabledProviders()).includes(i)) return;
+  const key = "history" + i;
+  const log = (await db.get(key))[key];
+  await db.set({ [i]: value, [key]: appendSample(log, value), ...extra });
+}
 async function collect(i, windowId) {
   const url = sites[i][1];
   let id,
@@ -90,7 +96,7 @@ async function run(reason) {
               : { ...saved, error: true };
         }
         if ((await enabledProviders()).includes(i))
-          await db.set({ [i]: value, done: ++done });
+          await saveReading(i, value, { done: ++done });
       }
     }
     await Promise.all([drain(), drain()]);
@@ -168,7 +174,7 @@ chrome.permissions.onRemoved.addListener(async () => {
     sites
       .map((_, i) => i)
       .filter((i) => !enabled.includes(i))
-      .map(String),
+      .flatMap((i) => [String(i), "history" + i, "plan" + i]),
   );
   await chrome.action.setBadgeText({ text: "" });
   await chrome.action.setTitle({ title: "AI Meter" });
@@ -213,7 +219,7 @@ async function openCopilot() {
         .catch(() => []);
       const reading = x?.result && monthlyReading(x.result, Date.now());
       if (reading) {
-        await db.set({ 4: { ...reading, viaPage: true } });
+        await saveReading(4, { ...reading, viaPage: true });
         return;
       }
     }
@@ -239,8 +245,9 @@ async function visibleGrok(id) {
         })
         .catch(() => []);
       if (x?.result?.week) {
-        await db.set({
-          3: { ...normalize(x.result, Date.now()), viaPage: true },
+        await saveReading(3, {
+          ...normalize(x.result, Date.now()),
+          viaPage: true,
         });
         return;
       }

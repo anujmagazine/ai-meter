@@ -168,3 +168,17 @@ details p {
   line-height: 1.55;
   font-size: 12px;
 }
+#due {
+  margin: 5px 16px 0;
+  padding: 4px 10px;
+  width: calc(100% - 32px);
+  background: #fff2d9;
+  color: #834209;
+  border: 0;
+}
+body header {
+  gap: 5px;
+}
+header button {
+  padding: 6px 8px;
+}

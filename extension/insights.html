@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>AI Meter · Insights</title>
+    <link rel="stylesheet" href="insights.css" />
+  </head>
+  <body>
+    <header>
+      <div class="wrap flex">
+        <img src="48.png" alt="" width="35" height="35" /><b>AI Meter</b
+        ><span>Make the most of every AI subscription.</span
+        ><button id="settings">Providers</button>
+      </div>
+    </header>
+    <main class="wrap">
+      <nav>
+        <a href="#usage">Usage history</a><a href="#costs">Costs & renewals</a>
+      </nav>
+      <div id="empty" hidden>
+        Choose your providers to start tracking. The first successful refresh
+        starts your history.
+      </div>
+      <section id="usage">
+        <div class="flex">
+          <h1>Usage history</h1>
+          <select id="range" aria-label="History range">
+            <option value="7">Last 7 days</option>
+            <option value="30" selected>Last 30 days</option>
+            <option value="90">Last 90 days</option>
+            <option value="180">Last 180 days</option>
+          </select>
+        </div>
+        <div class="panel">
+          <div class="flex">
+            <h2>Allowance used</h2>
+            <select id="provider" aria-label="Chart provider"></select>
+          </div>
+          <p id="caption"></p>
+          <div id="chart"></div>
+          <p id="point" aria-live="polite"></p>
+          <details>
+            <summary>View readings</summary>
+            <div class="scroll">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Checked</th>
+                    <th>Used</th>
+                    <th>Left</th>
+                    <th>Reset</th>
+                  </tr>
+                </thead>
+                <tbody id="readings"></tbody>
+              </table>
+            </div>
+          </details>
+        </div>
+        <div class="panel">
+          <h2>Utilization trends</h2>
+          <p>
+            Compare the last two completed cycles for each provider. Select a
+            provider to change the chart.
+          </p>
+          <div class="scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Provider</th>
+                  <th>Last observed</th>
+                  <th>Cycles</th>
+                  <th>Avg. used</th>
+                  <th>Change</th>
+                </tr>
+              </thead>
+              <tbody id="trends"></tbody>
+            </table>
+          </div>
+          <p>
+            We count a completed cycle only when we have a reading within six
+            hours before its reset. Change is measured in percentage points. A
+            dash means there isn’t enough data yet.
+          </p>
+        </div>
+      </section>
+      <section id="costs" hidden>
+        <div class="flex">
+          <h1>Costs & renewals</h1>
+          <button id="edit">Edit plans</button>
+        </div>
+        <div class="cards" id="cards"></div>
+        <div class="panel">
+          <h2>Subscription breakdown</h2>
+          <p>
+            Enter only the amount you want to attribute to AI in a bundled plan.
+            Leave employer-paid or unknown prices blank.
+          </p>
+          <div class="scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Provider</th>
+                  <th>Per month</th>
+                  <th>Avg. used</th>
+                  <th>Est. unused / mo</th>
+                  <th>Next renewal</th>
+                </tr>
+              </thead>
+              <tbody id="breakdown"></tbody>
+            </table>
+          </div>
+          <p>
+            Estimates multiply your monthly price by the average unused share of
+            qualifying cycles over the past 90 days. This is a rough allocation
+            of cost. Other plan benefits and late activity can change the value
+            you receive. Annual prices are divided by 12.
+          </p>
+        </div>
+        <div class="panel">
+          <h2>Renewal reminders</h2>
+          <p>
+            Reminders appear here and in the popup seven days before a date you
+            enter. Confirm a renewal to advance the date by one billing period.
+            This only updates your local calendar.
+          </p>
+          <div id="reminders"></div>
+        </div>
+        <dialog id="editor">
+          <form id="plans">
+            <h2>Edit plans</h2>
+            <p>
+              Use your actual payments. Each currency is totaled separately. All
+              fields are optional.
+            </p>
+            <div id="fields"></div>
+            <div class="actions">
+              <button type="button" id="cancel">Cancel</button
+              ><button class="primary">Save plans</button>
+            </div>
+          </form>
+        </dialog>
+      </section>
+      <footer>
+        Stored in this Chrome profile · Up to 180 days of usage history
+        <button id="clear">Clear history</button>
+      </footer>
+    </main>
+    <script src="core.js"></script>
+    <script src="metrics.js"></script>
+    <script src="insights.js"></script>
+  </body>
+</html>

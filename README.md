@@ -1,5 +1,9 @@
 # AI Meter
 
+**Make the most of every AI subscription.**
+
+Track remaining capacity, anticipate resets, discover underused subscriptions and choose which AI to use next. Open **Insights** for usage charts, subscription costs and upcoming renewals. See [the roadmap](ROADMAP.md) for contextual task suggestions and feature discovery.
+
 See which AI allowance resets next and how much you still have. AI Meter puts ChatGPT Work, Claude, Gemini, Grok and Microsoft Copilot Work in one Chrome toolbar popup. Choose just the services you use.
 
 **[Download AI Meter](https://github.com/anujmagazine/ai-meter/releases/latest)** · [Installation](#install-in-chrome) · [Troubleshooting](#troubleshooting) · [Privacy](PRIVACY.md) · [Contributing](CONTRIBUTING.md)
@@ -60,6 +64,25 @@ The bar length is the percentage left. The label compares that percentage with t
 
 Urgency takes precedence over normal pacing. The top suggestion picks the earliest reset among urgent and underutilized providers. The toolbar badge shows an urgent percentage or an exclamation mark if a check was incomplete. A percentage from one service does not translate into a fixed number of prompts on another.
 
+## Explore Insights
+
+### Usage history
+
+Click **Insights → Usage history**. Select a provider and a 7, 30, 90 or 180 day window. The popup shows capacity **left**. The chart shows capacity **used** at the last observation each day. Hover or focus a point for details. Expand **View readings** to check individual observations.
+
+History starts with your first successful refresh on this version. AI Meter keeps the latest reading per hour, preserving changes to the reset cycle. It cannot reconstruct prior usage. The chart breaks lines at resets and gaps in coverage. Completed cycles qualify for comparisons when a reading falls in the six hours before reset. The last such reading represents the cycle. Two qualifying cycles are needed for a change in percentage points.
+
+### Costs and renewals
+
+1. Open **Insights → Costs & renewals → Edit plans**.
+2. Enter each price, currency, monthly or annual billing interval and next payment date. Leave unknown prices blank. Renewal dates can be entered independently. Click **Save plans**.
+3. Review totals by currency. Annual prices are divided by 12. Quota reset dates and billing dates are independent.
+4. Check the toolbar popup for reminders starting seven days before renewal. **Mark renewed** moves the local date forward one billing period. It never initiates a payment. No browser notifications are sent.
+
+For example, a $120 annual plan costs $10 per month. If the average usage across qualifying cycles in the last 90 days is 60%, the estimated unused share is $4 per month. The dashboard shows how many priced plans have enough data. This estimate assumes a proportional relationship between cost and quota, uses the current price and may miss activity close to reset. Bundled benefits and the value of individual tasks can matter more than usage. No usage data means no estimate.
+
+**Clear history** removes recorded samples across providers while retaining current readings and plan information. Disabling a provider removes that provider’s history, current reading and plan details. Avoid mixing multiple accounts for the same provider in one Chrome profile.
+
 ## Troubleshooting
 
 | Symptom | What to try |
@@ -77,12 +100,12 @@ This is an independent beta. Plan availability, login redirects, locale and site
 
 Unpacked installs need manual updates. Download the latest release, extract it separately, then replace the files **inside the existing extension folder**. At `chrome://extensions/`, click **Reload** on AI Meter. Recheck **Providers** after an update, especially if upgrading from a version before 0.3.0.
 
-Uncheck a provider to revoke its optional site permission and remove its saved reading. To uninstall, choose **Remove** on the AI Meter card at `chrome://extensions/`.
+Uncheck a provider to revoke its optional site permission and remove its saved readings and plan details. To uninstall, choose **Remove** on the AI Meter card at `chrome://extensions/`.
 
 ## Privacy and development
 
-AI Meter has no analytics or backend. It stores readings and preferences locally in Chrome. The provider sites receive normal signed-in visits. See [Privacy and permissions](PRIVACY.md) before enabling a site.
+AI Meter runs its analytics locally with no telemetry or backend. It stores readings and preferences locally in Chrome. The provider sites receive normal signed-in visits. See [Privacy and permissions](PRIVACY.md) before enabling a site.
 
-Developers can clone this repository and load the `extension` folder directly. Run `node --test tests/colors.cjs tests/five.cjs` with Node.js 22 or newer. See [Contributing](CONTRIBUTING.md) for fixture tests and a manual test checklist.
+Developers can clone this repository and load the `extension` folder directly. Run `node --test tests/colors.cjs tests/five.cjs tests/metrics.cjs` with Node.js 22 or newer. See [Contributing](CONTRIBUTING.md) for fixture tests and a manual test checklist.
 
 Released under the [MIT License](LICENSE). This community project is independent of the listed providers.
