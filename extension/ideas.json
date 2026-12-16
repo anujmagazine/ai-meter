@@ -1,0 +1,245 @@
+{
+  "reviewed": "2026-12-16",
+  "features": [
+    {
+      "provider": 0,
+      "name": "Work in ChatGPT",
+      "date": "2026-12-15",
+      "url": "https://help.openai.com/en/articles/20001275-chatgpt-work-and-codex",
+      "start": "Choose Work if available. Attach a sanitized draft or describe a project.",
+      "tasks": [
+        [
+          5,
+          "Find the decision hiding in a draft",
+          "For {goal}, find the one decision my draft postpones. Rewrite the first paragraph around it and give me two possible endings with different commitments."
+        ],
+        [
+          15,
+          "Write the cancellation memo first",
+          "Imagine we cancelled {goal} in six weeks. Write a candid memo explaining the failure, trace it to three early signals and turn the cheapest signal into a test I can run tomorrow."
+        ],
+        [
+          30,
+          "Build a handoff that survives your absence",
+          "For {goal}, make a handoff document, a sample finished output and a five-step acceptance checklist. Simulate a newcomer using them, then repair the first ambiguous step."
+        ]
+      ]
+    },
+    {
+      "provider": 0,
+      "name": "Codex",
+      "date": null,
+      "url": "https://help.openai.com/en/articles/11369540-using-codex-with-your-chatgpt-plan",
+      "start": "Open Codex with an approved project or paste a short code sample.",
+      "tasks": [
+        [
+          5,
+          "Find the misleading example",
+          "For {goal}, compare the first README example to the implementation. Show one mismatch with file references and a corrected example. Report insufficient evidence if needed."
+        ],
+        [
+          15,
+          "Test the day the clocks change",
+          "Review {goal} for hidden assumptions about time, locale or ordering. Design a tiny synthetic fixture that would break one. Show expected and actual behavior separately and flag anything untested."
+        ],
+        [
+          30,
+          "Turn a complaint into a regression test",
+          "For {goal}, ask for one anonymized bug report. Propose a minimal reproduction and a failing test, then the smallest fix. Explain what else could break. Show a diff for review only."
+        ]
+      ]
+    },
+    {
+      "provider": 1,
+      "name": "Claude Design",
+      "date": "2026-12-14",
+      "url": "https://claude.com/changelog?feature=artifacts",
+      "start": "Choose Design in Claude if enabled. Provide the audience and one constraint.",
+      "tasks": [
+        [
+          5,
+          "Make a poster with no headline",
+          "Design a single visual explaining {goal} without a headline. Use scale or contrast to reveal one tradeoff. Supply alt text and a question to test whether viewers understood it."
+        ],
+        [
+          15,
+          "Design the wrong version on purpose",
+          "Design two side-by-side onboarding screens for {goal}. Make one subtly confusing, annotate exactly where a novice gets lost and fix it in the second. Include a tiny usability test."
+        ],
+        [
+          30,
+          "Rehearse a fork in the road",
+          "Design a three-screen workshop for {goal}. Let participants choose between two plausible paths, reveal the delayed cost of each and end with a facilitator debrief."
+        ]
+      ]
+    },
+    {
+      "provider": 1,
+      "name": "Artifacts",
+      "date": null,
+      "url": "https://support.claude.com/en/articles/17153992-what-are-artifacts-and-how-do-i-use-them",
+      "start": "Ask Claude for an interactive Artifact and test it in the preview.",
+      "tasks": [
+        [
+          5,
+          "Build a misconception detector",
+          "Make a three-question Artifact about {goal}. Each wrong answer should expose a distinct misconception. Give a tailored explanation and one follow-up exercise."
+        ],
+        [
+          15,
+          "Turn a debate into a slider",
+          "Create an interactive Artifact for {goal} with two adjustable assumptions and a visible point where the recommendation flips. Label invented numbers as illustrative and explain the formula."
+        ],
+        [
+          30,
+          "Create a rehearsal partner",
+          "Build a branching Artifact for {goal} where I handle a skeptical audience. Include three interruptions, realistic consequences and a replay showing where I lost trust."
+        ]
+      ]
+    },
+    {
+      "provider": 2,
+      "name": "Direct file editing",
+      "date": "2026-10-29",
+      "url": "https://blog.google/innovation-and-ai/products/gemini-app/edit-files-directly/",
+      "start": "Upload a copy of a supported document in Gemini. Review the preview before exporting.",
+      "tasks": [
+        [
+          5,
+          "Make a document skimmable in 30 seconds",
+          "Edit the opening of this file about {goal} so a busy reader can find the decision, evidence and next step in 30 seconds. Preserve all numbers and flag missing facts."
+        ],
+        [
+          15,
+          "Cut a third without losing a claim",
+          "Edit this document for {goal} down by a third. Preserve citations and caveats. Return a separate list of removed claims so I can audit the cuts."
+        ],
+        [
+          30,
+          "Turn slides into a live experiment",
+          "Edit this presentation for {goal}. Before each big reveal add a prediction question, then show the evidence. Close with an experiment the audience can try in a week. Mark gaps explicitly."
+        ]
+      ]
+    },
+    {
+      "provider": 2,
+      "name": "Deep Research",
+      "date": null,
+      "url": "https://support.google.com/gemini/answer/15719111",
+      "start": "Choose Deep Research and review the proposed sources and plan. Allow extra time for the report.",
+      "tasks": [
+        [
+          5,
+          "Check one fragile claim",
+          "For {goal}, ask for my most important claim. Propose a narrow research plan using one primary source and one independent check. Wait for approval before researching."
+        ],
+        [
+          15,
+          "Borrow a trick from another industry",
+          "Find two distant fields that solved a constraint similar to {goal}. Cite the original examples, identify the transferable mechanism and propose a low-cost pilot. Explain where the analogy breaks."
+        ],
+        [
+          30,
+          "Investigate the missing failures",
+          "For {goal}, find published failures and discontinued experiments alongside success stories. Link primary evidence, name selection biases and propose a stop rule for a pilot."
+        ]
+      ]
+    },
+    {
+      "provider": 3,
+      "name": "Expert mode",
+      "date": "2026-10-03",
+      "url": "https://grok.com/product/grok/changelog",
+      "start": "Select Expert if offered on your Grok plan. Describe the decision without private details.",
+      "tasks": [
+        [
+          5,
+          "Reverse your strongest argument",
+          "For {goal}, ask what I believe. Construct the strongest opposing case and name one observable fact that would make me change my mind."
+        ],
+        [
+          15,
+          "Find the metric people will game",
+          "Propose three measures of success for {goal}. Show how someone could improve each number while making the outcome worse. Pair each with a countermeasure."
+        ],
+        [
+          30,
+          "Run a disagreement tournament",
+          "For {goal}, simulate a debate between a practitioner, a customer and a skeptic. Give each a different incentive. Separate assumptions from evidence and design one test that settles their main disagreement."
+        ]
+      ]
+    },
+    {
+      "provider": 3,
+      "name": "Web and X search",
+      "date": null,
+      "url": "https://x.ai/pricing",
+      "start": "Enable public search if available. Check the dates and original links yourself.",
+      "tasks": [
+        [
+          5,
+          "Find the question experts ignore",
+          "Search recent public discussions about {goal} for a recurring beginner question. Link two independent examples if available. Draft a short answer without pretending this sample is representative."
+        ],
+        [
+          15,
+          "Trace a viral claim backwards",
+          "Find one repeated claim about {goal}. Trace it to the earliest source you can verify. Show where wording changed, with dated links, and flag missing evidence."
+        ],
+        [
+          30,
+          "Collect the awkward workarounds",
+          "Find public examples of people inventing workarounds related to {goal}. Group them by unmet need, cite original posts and sketch a small product experiment for the most surprising pattern."
+        ]
+      ]
+    },
+    {
+      "provider": 4,
+      "name": "Office editing in Copilot",
+      "date": "2026-11-30",
+      "url": "https://techcommunity.microsoft.com/blog/microsoft-copilot-blog/what%E2%80%99s-new-in-microsoft-copilot--november-2026/4576395",
+      "start": "In your work tenant, choose an available Office editing tool and an approved copy.",
+      "tasks": [
+        [
+          5,
+          "Rewrite a slide as a decision",
+          "For {goal}, revise one slide to make the decision explicit. Keep the strongest evidence, surface one uncertainty and end with a clear ask. Preserve source notes."
+        ],
+        [
+          15,
+          "Make a reversible pilot plan",
+          "Create a one-page Word pilot plan for {goal}. Include entry criteria, rollback steps and a review date. Leave unassigned owners blank and distinguish proposals from decisions."
+        ],
+        [
+          30,
+          "Make the assumptions editable",
+          "Build a small Excel scenario model for {goal}. Separate inputs, formulas and results. Show a break-even threshold and test extreme inputs. Label hypothetical data clearly."
+        ]
+      ]
+    },
+    {
+      "provider": 4,
+      "name": "Copilot Chat with files",
+      "date": null,
+      "url": "https://support.microsoft.com/en-us/microsoft-365-copilot/add-content-to-microsoft-365-copilot-chat-prompts",
+      "start": "Attach only files permitted by your organization in Copilot Chat.",
+      "tasks": [
+        [
+          5,
+          "Catch a promise with no owner",
+          "Read the selected notes for {goal}. Quote any promise missing an owner or deadline. Draft one neutral clarification per gap. Do not send anything."
+        ],
+        [
+          15,
+          "Find where two plans quietly disagree",
+          "Compare the attached plans for {goal}. Quote conflicting dates, scope and definitions with file references. Draft the smallest question that resolves each conflict."
+        ],
+        [
+          30,
+          "Reconstruct a decision nobody remembers",
+          "Using only the selected records for {goal}, build a dated decision timeline. Separate proposals, approvals and reversals. Cite each file, mark gaps and draft a short verification agenda."
+        ]
+      ]
+    }
+  ]
+}

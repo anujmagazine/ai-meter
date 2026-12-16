@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "AI Meter",
-  "version": "0.6.1",
+  "version": "0.7.0",
   "description": "Make the most of every AI subscription. Track allowances, usage trends, costs and renewal dates in one place.",
   "permissions": ["alarms", "storage", "scripting"],
   "background": {

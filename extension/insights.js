@@ -287,13 +287,16 @@ $("#plans").onsubmit = async (e) => {
   await load();
 };
 function show() {
-  const costs = location.hash !== "#usage";
+  const page = ["#ideas", "#usage"].includes(location.hash)
+    ? location.hash
+    : "#costs";
   $("#empty").hidden = !!ids.length;
-  $("#usage").hidden = costs || !ids.length;
-  $("#costs").hidden = !costs || !ids.length;
-  for (const a of document.querySelectorAll("nav a"))
-    a.toggleAttribute("aria-current", a.hash === (costs ? "#costs" : "#usage"));
-  if (ids.length) costs ? finances() : usage();
+  for (const a of document.querySelectorAll("nav a")) {
+    a.toggleAttribute("aria-current", a.hash === page);
+    $(a.hash).hidden = !ids.length || a.hash !== page;
+  }
+  if (ids.length)
+    (page === "#ideas" ? showIdeas : page === "#usage" ? usage : finances)();
 }
 async function load() {
   data = await db.get(null);

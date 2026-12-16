@@ -2,13 +2,24 @@
 
 **Make the most of every AI subscription.**
 
-Track remaining capacity, anticipate resets, discover underused subscriptions and choose which AI to use next. Open **Insights** for usage charts, subscription costs and upcoming renewals. See [the roadmap](ROADMAP.md) for contextual task suggestions and feature discovery.
+Track remaining capacity, anticipate resets, discover underused subscriptions and choose which AI to use next. Open **Insights** for usage charts, subscription costs and upcoming renewals. Open **Ideas** for a weekly shortlist based on your available capacity and the goal you choose.
 
 See which AI allowance resets next and how much you still have. AI Meter puts ChatGPT Work, Claude, Gemini, Grok and Microsoft Copilot Work in one Chrome toolbar popup. Choose just the services you use.
 
 **[Download AI Meter](https://github.com/anujmagazine/ai-meter/releases/latest)** · [Installation](#install-in-chrome) · [Troubleshooting](#troubleshooting) · [Privacy](PRIVACY.md) · [Contributing](CONTRIBUTING.md)
 
 For example, if you have 65% of your Claude allowance left with 10 hours until reset, the popup marks it **Use urgently**. If Gemini has 50% left halfway through its cycle, it shows **On track**. AI Meter never submits prompts or moves conversations between services.
+
+## Put spare capacity to work
+
+1. Select **Ideas** in the popup or **Insights → Ideas**. Refresh the popup first if readings are old.
+2. Type a focus such as “preparing a workshop on remote collaboration”, select **Save focus** and choose 5, 15 or 30 minutes. Set a provider filter if you already know which tool you want.
+3. Review the first pick, reset time and starter prompt. Try **Another idea** to cycle through alternatives. **Copy prompt** and the provider link are separate actions. Review the prompt before pasting it.
+4. Select **Feature library** to browse established tools and dated updates for enabled providers. Follow the feature names to official documentation. Plan availability, work policies and separate feature quotas vary.
+
+Picks rotate on Mondays in local time. AI Meter filters out stale readings, blocked sessions, conserve warnings, allowances below 15% and tasks longer than the time to reset. It prioritizes spare capacity, simple English keyword matches, earlier resets and lower historical utilization in that order. Time estimates describe your involvement. AI Meter cannot predict how many credits a task will consume.
+
+The bundled [catalog](extension/ideas.json) ships with releases. Weekly rotation runs offline. To contribute, add a sourced feature with a provider index from core.js, an update date or null, a short starting instruction and tasks in the form `[minutes, title, prompt]`. Use `{goal}` for the local focus. Run `node --test tests/*.cjs` before submitting.
 
 ## Install in Chrome
 

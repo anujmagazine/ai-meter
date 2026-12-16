@@ -1,0 +1,81 @@
+#ideas .ideaMeta,
+#ideaForm {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+#ideaForm input {
+  flex: 1;
+  min-width: 160px;
+  cursor: text;
+  font-weight: 400;
+}
+#ideas button[type="submit"],
+#ideas details button {
+  background: #00674d;
+  color: white;
+}
+#ideas a {
+  color: #00674d;
+  font-weight: 600;
+  text-underline-offset: 3px;
+}
+#ideaList {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin: 20px 0;
+}
+#ideaList article {
+  margin: 0;
+  overflow-wrap: anywhere;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+#ideaMode:has(option:checked) {
+  max-width: 100%;
+}
+#ideas:has(#ideaMode option[value="picks"]:checked) article:first-child {
+  grid-column: 1/-1;
+  border-top: 4px solid #007858;
+}
+#ideas article h2 {
+  font-size: 22px;
+}
+#ideas article p {
+  margin: 0;
+}
+#ideas details {
+  padding: 12px 16px;
+  background: #f1f7f5;
+  border-radius: 10px;
+}
+#ideas summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+#ideas details p {
+  margin: 10px 0;
+  color: #1e4242;
+}
+#ideas .ideaMeta {
+  color: #466364;
+  font-size: 14px;
+}
+#ideas .ideaMeta:last-child {
+  margin-top: auto;
+  justify-content: space-between;
+}
+#ideas .ideaMeta b {
+  color: #00674d;
+}
+@media (max-width: 720px) {
+  #ideaList {
+    grid-template-columns: 1fr;
+  }
+  nav {
+    gap: 12px;
+  }
+}

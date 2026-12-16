@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>AI Meter · Insights</title>
     <link rel="stylesheet" href="insights.css" />
+    <link rel="stylesheet" href="ideas.css" />
   </head>
   <body>
     <header>
@@ -17,7 +18,45 @@
     <main class="wrap">
       <nav>
         <a href="#costs">Costs & renewals</a><a href="#usage">Usage history</a>
+        <a href="#ideas">Ideas</a>
       </nav>
+      <section id="ideas" hidden>
+        <div class="flex">
+          <h1>What can I do this week?</h1>
+          <p id="ideaDate"></p>
+        </div>
+        <form id="ideaForm">
+          <label for="ideaGoal">My focus</label>
+          <input
+            id="ideaGoal"
+            maxlength="160"
+            placeholder="A project, a skill or a decision"
+          />
+          <button type="submit">Save focus</button>
+        </form>
+        <p>
+          Saved in this Chrome profile. Only paste prompts and files you’re
+          allowed to share. Features may have separate limits or require a
+          different plan.
+        </p>
+        <div class="ideaMeta">
+          <select id="ideaMode" aria-label="View">
+            <option value="picks">Weekly picks</option>
+            <option value="all">Feature library</option>
+          </select>
+          <select
+            id="ideaProvider"
+            aria-label="Filter ideas by provider"
+          ></select>
+          <select id="ideaTime" aria-label="Time available">
+            <option value="5">5 minutes</option>
+            <option value="15" selected>Up to 15 minutes</option>
+            <option value="30">Up to 30 minutes</option>
+          </select>
+        </div>
+        <p id="ideaNote" role="status">Loading ideas…</p>
+        <div id="ideaList"></div>
+      </section>
       <div id="empty" hidden>
         Choose your providers to start tracking. The first successful refresh
         starts your history.
@@ -185,6 +224,7 @@
     <script src="core.js"></script>
     <script src="metrics.js"></script>
     <script src="rates.js"></script>
+    <script src="ideas.js"></script>
     <script src="insights.js"></script>
     <script src="conversion.js"></script>
   </body>

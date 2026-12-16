@@ -2,6 +2,10 @@
 
 AI Meter runs in Chrome. There is no AI Meter server, analytics service or remote script. Each provider still receives ordinary page requests from your signed-in browser, and those visits can appear in browser history or organizational logs.
 
+## Ideas
+
+Ideas uses enabled providers, readings, usage history and an optional focus stored in this Chrome profile. Replace the focus by saving a new one or clear the field and save to restore generic wording. The catalog is bundled. Matching never reads chats, mail or browsing history. Copying places a prompt on the system clipboard. Links open provider sites without attaching your focus or prompt.
+
 ## Currency conversion
 
 When a conversion is needed, Costs & renewals makes a public request to [ExchangeRate-API](https://www.exchangerate-api.com) for the same USD-based table for all users. The service receives network information such as your IP address. AI Meter omits credentials and the referrer and sends no plan prices, selected currencies, account details or usage. Rates, the display currency and manual overrides are saved locally. Disable **Daily updates** to pause automatic requests. **Refresh rates** still works on demand.
