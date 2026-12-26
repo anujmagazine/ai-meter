@@ -8,6 +8,11 @@ See which AI allowance resets next and how much you still have. AI Meter puts Ch
 
 **[Download AI Meter](https://github.com/anujmagazine/ai-meter/releases/latest)** · [Installation](#install-in-chrome) · [Troubleshooting](#troubleshooting) · [Privacy](PRIVACY.md) · [Contributing](CONTRIBUTING.md)
 
+<p align="center">
+  <img src="docs/popup.png" width="454" alt="AI Meter popup with sample readings. Claude has 65% left and is marked Use urgently, ChatGPT Work is Underutilized, Gemini and Copilot Work are On track and Grok is marked Conserve.">
+</p>
+<p align="center"><sub>Sample readings</sub></p>
+
 For example, if you have 65% of your Claude allowance left with 10 hours until reset, the popup marks it **Use urgently**. If Gemini has 50% left halfway through its cycle, it shows **On track**. AI Meter never submits prompts or moves conversations between services.
 
 ## Put spare capacity to work
