@@ -23,7 +23,7 @@ function readCopilot(i, url, openPanel) {
   if (visible(meter)) {
     const panel = meter.closest('[role="dialog"]');
     const date = panel.innerText.match(
-      /Limits reset on\s+(\d{1,2})\s+([a-z]+)(?:[ ,]+(\d{4}))?/i,
+      /Limits reset on\s+(?:(\d{1,2})\s+([a-z]+)|([a-z]+)\s+(\d{1,2}))(?!\d)(?:[ ,]+(\d{4}))?/i,
     );
     const label =
       panel
@@ -36,9 +36,9 @@ function readCopilot(i, url, openPanel) {
     if (!p || +p[1] > 100 || !date) return null;
     return {
       monthly: true,
-      day: +date[1],
-      month: date[2],
-      year: +date[3] || null,
+      day: +(date[1] || date[4]),
+      month: date[2] || date[3],
+      year: +date[5] || null,
       left: +p[1],
       credits: credits ? Number(credits[1].replaceAll(",", "")) : null,
     };
@@ -150,9 +150,20 @@ function deadline(raw, now) {
     0,
     0,
   );
-  const date = s.match(
-    /\b(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\s+(\d{1,2})/,
+  // Accept "Jan 1" and "1 Jan" without mistaking a year or clock for the day.
+  const monthFirst = s.match(
+    /\b(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\s+(\d{1,2})(?![\d:])/,
   );
+  const dayFirst = s.match(
+    /(?<![\d:])(\d{1,2})\s+(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)/,
+  );
+  const date = monthFirst || (dayFirst && [null, dayFirst[2], dayFirst[1]]);
+  // An unread date must not fall through to today or tomorrow.
+  if (
+    !date &&
+    /\b(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)|\d[/-]\d/.test(s)
+  )
+    return null;
   const day = s.match(/\b(sun|mon|tue|wed|thu|fri|sat)[a-z]*\b/);
   if (date) {
     d.setMonth(
