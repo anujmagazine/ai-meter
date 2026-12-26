@@ -1,29 +1,10 @@
 process.env.TZ = "Asia/Kolkata";
-const fs = require("fs"),
-  vm = require("vm"),
+const vm = require("vm"),
   assert = require("assert/strict");
-const read = (n) =>
-  fs.readFileSync(
-    require("node:path").join(__dirname, "../extension") + "/" + n,
-    "utf8",
-  );
-const fixtures = [
-  [
-    "5-hour limit\nResets in 5h 0m\n63% left",
-    "Weekly limit\nResets in 3d 23h\n72% left",
-  ],
-  [
-    "Current session\nStarts with your first message\n0%",
-    "This week\n\nResets Sunday 11:30 PM\nNow: day 2 of 7\n27%",
-  ],
-  [
-    "Current usage\ninfo\n0% used\nResets at 9:07 AM",
-    "Weekly limit\nResets Dec 16 at 9:07 AM\n9% used",
-  ],
-  [
-    "Weekly Limit\n17%\nused\nResets Sun, Dec 21 at 5:24 PM\nAutomations\n17%\nExtra Usage Credits",
-  ],
-];
+const { read, core, fixture } = require("./helpers/load.cjs");
+const fixtures = ["chatgpt", "claude", "gemini", "grok"].map(
+  (n) => fixture(n).samples[0].blocks,
+);
 let work = true,
   stage = 0;
 let data = {},
@@ -79,7 +60,7 @@ let chrome = {
     setTitle: async () => {},
   },
   scripting: {
-    executeScript: async ({ func, args: [i, url, open] }) => {
+    executeScript: async ({ func, args: [i, url, open, meter] }) => {
       if (broken && i === 2) throw Error("unavailable");
       ctx.location = { href: url };
       if (i === 4) {
@@ -125,7 +106,7 @@ let chrome = {
             parentElement: { innerText },
           })),
       };
-      return [{ result: func(i, url) }];
+      return [{ result: func(i, url, open, meter) }];
     },
   },
 };
@@ -137,6 +118,7 @@ chrome.permissions = {
 const ctx = vm.createContext({
   chrome,
   URL,
+  navigator: { onLine: true },
   Date: Clock,
   setTimeout: (f, n) => {
     now += n;
@@ -146,7 +128,7 @@ const ctx = vm.createContext({
 });
 chrome.tabs.onUpdated = event("updated");
 vm.runInContext(
-  read("core.js") + "\n" + read("metrics.js") + "\n" + read("worker.js"),
+  core + "\n" + read("metrics.js") + "\n" + read("worker.js"),
   ctx,
 );
 (async () => {
@@ -192,6 +174,7 @@ vm.runInContext(
   assert.equal(counter, 15);
   assert.equal(data.count, 4);
   assert.equal(data[2].error, true);
+  assert.equal(data[2].problem.code, "loading");
   assert.equal(data[2].week.left, 91);
   await ctx.schedule(0);
   await signals.startup();
@@ -212,6 +195,7 @@ vm.runInContext(
   await ctx.sync("Manual");
   assert.equal(data[3].week.left, 83);
   assert.equal(data[3].error, undefined);
+  assert.equal(data[3].problem, undefined);
   chrome.tabs.create = async (o) => (tabs[120] = { ...o, id: 120 });
   stage = 0;
   data[4] = {};

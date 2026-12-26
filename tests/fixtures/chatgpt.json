@@ -1,0 +1,16 @@
+{
+  "provider": 0,
+  "samples": [
+    {
+      "name": "English dashboard",
+      "blocks": [
+        "5-hour limit\nResets in 5h 0m\n63% left",
+        "Weekly limit\nResets in 3d 23h\n72% left"
+      ],
+      "left": {
+        "week": 72,
+        "session": 63
+      }
+    }
+  ]
+}

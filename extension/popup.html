@@ -30,7 +30,10 @@
           ><span class="session"></span><strong></strong>
         </div>
         <div class="track"><div></div></div>
-        <div class="line meta"><span></span><span></span></div></article
+        <div class="line meta"><span></span><span></span></div>
+        <div class="line problem" hidden>
+          <span></span><button type="button">Copy report</button>
+        </div></article
     ></template>
     <footer>
       <div class="line">
@@ -65,9 +68,29 @@
           follow your browser clock. Hover a session to see its reset.
         </p>
       </details>
+      <details>
+        <summary>Something wrong with a reading?</summary>
+        <p>
+          Select <b>Copy report</b> under the provider, check the text, then
+          paste it into a
+          <a
+            id="issue"
+            href="https://github.com/anujmagazine/ai-meter/issues/new?template=reading-problem.yml"
+            target="_blank"
+            rel="noopener noreferrer"
+            >GitHub issue</a
+          >. Nothing is sent automatically.
+        </p>
+      </details>
     </footer>
     <script src="core.js"></script>
+    <script src="readers/chatgpt.js"></script>
+    <script src="readers/claude.js"></script>
+    <script src="readers/gemini.js"></script>
+    <script src="readers/grok.js"></script>
+    <script src="readers/copilot.js"></script>
     <script src="metrics.js"></script>
+    <script src="problems.js"></script>
     <script src="popup.js"></script>
   </body>
 </html>

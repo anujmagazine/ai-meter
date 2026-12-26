@@ -1,0 +1,16 @@
+{
+  "provider": 2,
+  "samples": [
+    {
+      "name": "English dashboard",
+      "blocks": [
+        "Current usage\ninfo\n0% used\nResets at 9:07 AM",
+        "Weekly limit\nResets Dec 16 at 9:07 AM\n9% used"
+      ],
+      "left": {
+        "week": 91,
+        "session": 100
+      }
+    }
+  ]
+}

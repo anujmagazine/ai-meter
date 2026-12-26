@@ -1,0 +1,16 @@
+{
+  "provider": 1,
+  "samples": [
+    {
+      "name": "English dashboard",
+      "blocks": [
+        "Current session\nStarts with your first message\n0%",
+        "This week\n\nResets Sunday 11:30 PM\nNow: day 2 of 7\n27%"
+      ],
+      "left": {
+        "week": 73,
+        "session": 100
+      }
+    }
+  ]
+}

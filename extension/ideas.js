@@ -221,17 +221,7 @@ const showIdeas = (() => {
       else task(panel, t, topic, true);
       const actions = add(panel, "div");
       actions.className = "ideaMeta";
-      link(
-        actions,
-        "Open " + sites[i][0] + " ↗",
-        [
-          "https://chatgpt.com/",
-          "https://claude.ai/new",
-          "https://gemini.google.com/app",
-          "https://grok.com/",
-          "https://copilot.cloud.microsoft/?auth=2",
-        ][i],
-      );
+      link(actions, "Open " + sites[i][0] + " ↗", rules[i].home);
       if (!browse && t.count > 1)
         add(actions, "button", "Another idea").onclick = () => {
           offsets[i] = (offsets[i] || 0) + 1;

@@ -182,3 +182,22 @@ body header {
 header button {
   padding: 6px 8px;
 }
+article .problem {
+  align-items: flex-start;
+  white-space: normal;
+  color: #52656c;
+  font-size: 11px;
+  margin-top: 3px;
+}
+article .problem[hidden] {
+  display: none;
+}
+.problem button {
+  flex: none;
+  padding: 3px 8px;
+  font-size: 11px;
+}
+#issue {
+  font-size: inherit;
+  text-decoration: underline;
+}

@@ -2,13 +2,7 @@ process.env.TZ = "Asia/Kolkata";
 const vm = require("vm"),
   assert = require("assert/strict"),
   ctx = {};
-vm.runInNewContext(
-  require("fs").readFileSync(
-    require("node:path").join(__dirname, "../extension/core.js"),
-    "utf8",
-  ),
-  ctx,
-);
+vm.runInNewContext(require("./helpers/load.cjs").core, ctx);
 const now = Date.now(),
   row = (left, h) => ({ at: now, week: { left, end: now + h * 3600000 } });
 for (const [left, h, status] of [
