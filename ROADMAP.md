@@ -14,7 +14,7 @@
 
 Choose a goal and a time budget, see which allowance can support a useful task, and browse a library of established features and recent updates. Each pick includes a starter prompt, a provider link and a way to try another idea.
 
-## Unreleased · Problem reports
+## v0.8.0 · Problem reports · Released
 
 See why a reading failed and what to do, copy a report without page text, and fix or add providers through one file each.
 
