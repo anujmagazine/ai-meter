@@ -102,12 +102,12 @@ For example, a $120 annual plan costs $10 per month. If the average usage across
 | --- | --- |
 | Chrome cannot find the manifest | Extract the ZIP and select the directory containing `manifest.json`, one level below the project root. |
 | No rows appear | Open **Providers**, select a site and allow access. Check the extension’s site access in Chrome if a permission was declined. |
-| A row is gray or shows a saved value | Click the provider. Verify sign-in, the account, English labels and the usage meter. Return to AI Meter and click **Refresh**. |
+| A row is gray or shows a saved value | Read the cause and suggested fix under the row, then click **Refresh**. If it repeats, select **Copy report** and [open an issue](https://github.com/anujmagazine/ai-meter/issues/new?template=reading-problem.yml). |
 | Grok or Copilot stays blank | Click the row’s name and keep the new tab visible for up to a minute. For Copilot, verify the work account and open **Usage** if needed. Reopen the popup. |
 | A number looks wrong after switching accounts | Refresh after switching. Saved values are per browser profile and provider. Use separate Chrome profiles to keep accounts separate. |
 | Scheduled checks are missing | Check that the interval is enabled, Chrome is awake and a regular window is open. Select the interval again to restart the timer. |
 
-This is an independent beta. Plan availability, login redirects, locale and site redesigns can affect readings. Treat the provider dashboard as authoritative. [Report a problem](https://github.com/anujmagazine/ai-meter/issues) with the provider, browser and extension versions and the symptom. Please omit account identifiers, chat content, access tokens and private screenshots.
+This is an independent beta. Plan availability, login redirects, locale and site redesigns can affect readings. Treat the provider dashboard as authoritative. To report a problem, select **Copy report** in the popup, check the text and paste it into an [issue](https://github.com/anujmagazine/ai-meter/issues/new?template=reading-problem.yml). Nothing is sent automatically. The report lists the provider, cause, page language, versions and date. It leaves out page text and usage figures. Please omit account identifiers, chat content, access tokens and private screenshots.
 
 ## Update or uninstall
 
@@ -119,6 +119,6 @@ Uncheck a provider to revoke its optional site permission and remove its saved r
 
 AI Meter runs its analytics locally with no telemetry or backend. It stores readings and preferences locally in Chrome. The provider sites receive normal signed-in visits. See [Privacy and permissions](PRIVACY.md) before enabling a site.
 
-Developers can clone this repository and load the `extension` folder directly. Run `node --test tests/colors.cjs tests/five.cjs tests/metrics.cjs tests/rates.cjs` with Node.js 22 or newer. See [Contributing](CONTRIBUTING.md) for fixture tests and a manual test checklist.
+Developers can clone this repository and load the `extension` folder directly. Run `node --test tests/*.cjs` with Node.js 22 or newer. See [Contributing](CONTRIBUTING.md) for fixture tests and a manual test checklist.
 
 Released under the [MIT License](LICENSE). This community project is independent of the listed providers.

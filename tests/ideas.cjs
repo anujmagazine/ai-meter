@@ -7,7 +7,7 @@ const read = (n) =>
   fs.readFileSync(path.join(__dirname, "../extension", n), "utf8");
 const { features } = JSON.parse(read("ideas.json"));
 const { ideaWeek, ideaOptions } = vm.runInNewContext(
-  read("core.js") +
+  require("./helpers/load.cjs").core +
     read("ideas.js").split("const showIdeas")[0] +
     ";({ideaWeek,ideaOptions})",
 );

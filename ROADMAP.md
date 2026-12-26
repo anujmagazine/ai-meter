@@ -14,6 +14,10 @@
 
 Choose a goal and a time budget, see which allowance can support a useful task, and browse a library of established features and recent updates. Each pick includes a starter prompt, a provider link and a way to try another idea.
 
+## Unreleased · Problem reports
+
+See why a reading failed and what to do, copy a report without page text, and fix or add providers through one file each.
+
 ## Next · Improve relevance
 
 - Remember features marked tried, unavailable or irrelevant.
@@ -22,5 +26,5 @@ Choose a goal and a time budget, see which allowance can support a useful task, 
 
 ## Later
 
-- Explore a local task backlog, more providers and better diagnostics for dashboard changes.
+- Explore a local task backlog and more providers.
 - Browser notifications and daily briefings remain deferred. Renewal reminders stay inside AI Meter.

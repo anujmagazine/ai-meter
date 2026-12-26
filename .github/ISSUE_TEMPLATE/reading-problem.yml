@@ -1,0 +1,19 @@
+name: A reading is missing or wrong
+description: Report a provider that AI Meter can't read or reads incorrectly
+title: "Reading problem: "
+body:
+  - type: markdown
+    attributes:
+      value: Issues are public. Leave out account details, chat content, tokens and private screenshots.
+  - type: textarea
+    id: report
+    attributes:
+      label: Problem report
+      description: In the popup, select **Copy report** under the provider and paste it here. If there's no button, name the provider and your AI Meter version.
+    validations:
+      required: true
+  - type: textarea
+    id: wording
+    attributes:
+      label: What the provider's usage page says
+      description: Type the labels around the meter with made-up numbers, for example "Weekly limit, 40% used, Resets 1 Jan, 3:00 PM".

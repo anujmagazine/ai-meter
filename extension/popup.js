@@ -18,6 +18,26 @@ function duration(ms) {
       ? Math.floor(m / 60) + "h " + (m % 60) + "m"
       : m + "m";
 }
+let copied = { i: -1, text: "" };
+async function copyReport(i, r) {
+  let text = "Copied";
+  try {
+    await navigator.clipboard.writeText(
+      problemReport(i, r, {
+        version: chrome.runtime.getManifest().version,
+        browser: browserInfo(navigator),
+      }),
+    );
+  } catch {
+    text = "Copy failed";
+  }
+  copied = { i, text };
+  await update();
+  setTimeout(() => {
+    copied = { i: -1, text: "" };
+    update();
+  }, 4000);
+}
 function render(d, enabled) {
   const now = Date.now(),
     period = d.period ?? 60,
@@ -71,6 +91,8 @@ function render(d, enabled) {
     : busy
       ? "You can close this popup while checks finish."
       : "Refresh to check your selected providers.";
+  // Rows are rebuilt on every update, so keep keyboard focus on a report button.
+  const focused = document.activeElement?.dataset.report;
   $("main").replaceChildren();
   if (!enabled.length) {
     $("#title").textContent = "Choose your providers";
@@ -114,24 +136,27 @@ function render(d, enabled) {
           ? "Starts with first message"
           : "Reset unknown";
     }
-    q(".meta span").textContent = r?.error
-      ? i === 4
-        ? "Click Copilot Work to retry"
-        : i === 3
-          ? "Click Grok above to sync"
-          : "Check sign-in or retry"
-      : expired
-        ? "Reset passed · refresh"
-        : !r?.week
-          ? "No reading yet"
-          : !ok
-            ? "Last known reading"
-            : r.week.end
-              ? "Resets " +
-                (r.monthly
-                  ? day(r.week.end)
-                  : (i === 0 ? "≈ " : "") + date(r.week.end))
-              : "Reset time unavailable";
+    const problem = describeProblem(r?.problem);
+    q(".meta span").textContent = problem
+      ? problem[0]
+      : r?.error
+        ? i === 4
+          ? "Click Copilot Work to retry"
+          : i === 3
+            ? "Click Grok above to sync"
+            : "Check sign-in or retry"
+        : expired
+          ? "Reset passed · refresh"
+          : !r?.week
+            ? "No reading yet"
+            : !ok
+              ? "Last known reading"
+              : r.week.end
+                ? "Resets " +
+                  (r.monthly
+                    ? day(r.week.end)
+                    : (i === 0 ? "≈ " : "") + date(r.week.end))
+                : "Reset time unavailable";
     q(".meta span").textContent =
       (i === 4 ? "Monthly" : "Weekly") + " · " + q(".meta span").textContent;
     if (!ok) q(".meta").classList.add("warn");
@@ -141,7 +166,25 @@ function render(d, enabled) {
           ? "just now"
           : duration(Math.floor((now - r.at) / 60000) * 60000) + " ago")
       : "";
+    if (problem) {
+      const button = q(".problem button");
+      q(".meta").classList.add("warn");
+      q(".problem").hidden = false;
+      q(".problem span").textContent =
+        problem[1] +
+        (r.error && (i === 3 || i === 4)
+          ? " You can also click " + name + " above to read it in a tab."
+          : "");
+      button.dataset.report = i;
+      button.setAttribute("aria-label", "Copy report for " + name);
+      if (copied.i === i) {
+        button.textContent = copied.text;
+        button.setAttribute("aria-label", copied.text);
+      }
+      button.onclick = () => copyReport(i, r);
+    }
     $("main").append(box);
+    if (problem && focused === String(i)) q(".problem button").focus();
   });
 }
 async function update() {

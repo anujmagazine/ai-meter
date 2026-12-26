@@ -13,5 +13,5 @@ jobs:
         with:
           node-version: 22
       - run: |
-          for file in extension/*.js; do node --check "$file"; done
+          for file in extension/*.js extension/readers/*.js; do node --check "$file"; done
           node --test tests/*.cjs

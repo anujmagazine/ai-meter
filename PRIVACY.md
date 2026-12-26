@@ -10,6 +10,10 @@ Ideas uses enabled providers, readings, usage history and an optional focus stor
 
 When a conversion is needed, Costs & renewals makes a public request to [ExchangeRate-API](https://www.exchangerate-api.com) for the same USD-based table for all users. The service receives network information such as your IP address. AI Meter omits credentials and the referrer and sends no plan prices, selected currencies, account details or usage. Rates, the display currency and manual overrides are saved locally. Disable **Daily updates** to pause automatic requests. **Refresh rates** still works on demand.
 
+## Problem reports
+
+When a check fails, AI Meter saves a short cause code, the page’s language setting and the time with that provider’s reading. If a reset time can’t be read, it also saves its shape, with every letter replaced by “a” and every digit by “9”. **Copy report** places these on your clipboard with the provider name, whether it worked before, and the AI Meter, browser and operating system names and versions. It leaves out page text, account details and usage figures. Nothing is sent unless you paste it somewhere.
+
 ## Permissions
 
 - **Optional site access** is requested separately for chatgpt.com, claude.ai, gemini.google.com, grok.com and copilot.cloud.microsoft. Chrome grants access at the site level. The readers check for the configured dashboard URL before extracting a meter. Enable only sites you trust the extension to access.

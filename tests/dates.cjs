@@ -1,14 +1,9 @@
 process.env.TZ = "Asia/Kolkata";
 const { test } = require("node:test");
 const assert = require("node:assert/strict");
-const fs = require("node:fs");
-const path = require("node:path");
 const vm = require("node:vm");
 const ctx = vm.createContext({ URL });
-vm.runInContext(
-  fs.readFileSync(path.join(__dirname, "../extension/core.js"), "utf8"),
-  ctx,
-);
+vm.runInContext(require("./helpers/load.cjs").core, ctx);
 const at = (s) => Date.parse(s + "+05:30");
 const now = at("2031-12-26T10:00:00");
 

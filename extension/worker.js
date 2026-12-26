@@ -1,4 +1,12 @@
-importScripts("core.js", "metrics.js");
+importScripts(
+  "core.js",
+  "readers/chatgpt.js",
+  "readers/claude.js",
+  "readers/gemini.js",
+  "readers/grok.js",
+  "readers/copilot.js",
+  "metrics.js",
+);
 const db = chrome.storage.local,
   alarm = "sync";
 const pause = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
@@ -9,9 +17,28 @@ async function saveReading(i, value, extra = {}) {
   const log = (await db.get(key))[key];
   await db.set({ [i]: value, [key]: appendSample(log, value), ...extra });
 }
+// Explain a tab that is not on the usage page. Chrome hides the address of any
+// site the extension has no access to.
+function offPage(tab, url) {
+  if (tab.status && tab.status !== "complete") return "loading";
+  if (!tab.url) return "redirected";
+  const at = new URL(tab.url);
+  if (at.origin !== new URL(url).origin) return "redirected";
+  return /\/(log-?in|sign-?in|auth|oauth)\b/i.test(at.pathname)
+    ? "signed_out"
+    : "moved";
+}
+async function explain(id, args) {
+  const results = await chrome.scripting
+    .executeScript({ target: { tabId: id }, func: diagnosePage, args })
+    .catch(() => []);
+  return results[0]?.result || { code: "loading" };
+}
 async function collect(i, windowId) {
-  const url = sites[i][1];
+  const url = sites[i][1],
+    rule = rules[i];
   let id,
+    seen = "loading",
     touched = false;
   const watch = (info) => {
     if (info.tabId === id) touched = true;
@@ -20,33 +47,47 @@ async function collect(i, windowId) {
   try {
     const tab = await chrome.tabs.create({ url, active: false, windowId });
     id = tab.id;
-    const until = Date.now() + (i >= 3 ? 50000 : 22000);
+    const until = Date.now() + (rule.wait || 22000);
     let partial;
     while (Date.now() < until) {
       await pause(900);
       const current = await chrome.tabs.get(id);
       if (current.active) touched = true;
-      if (current.url !== url) continue;
+      if (current.url !== url) {
+        seen = offPage(current, url);
+        continue;
+      }
       const results = await chrome.scripting
         .executeScript({
           target: { tabId: id },
-          func: i === 4 ? readCopilot : readPage,
-          args: [i, url, !touched],
+          func: rule.read || readPage,
+          args: [i, url, !touched, rule.meter],
           injectImmediately: true,
         })
-        .catch(() => []);
+        .catch((e) => {
+          seen = /permission|cannot access/i.test(e?.message)
+            ? "access"
+            : "loading";
+        });
+      if (!results) continue;
+      seen = "page";
       const rows = results[0]?.result;
       if (!rows) continue;
-      if (i === 4) {
+      if (rule.monthly) {
         const value = monthlyReading(rows, Date.now());
         if (value) return value;
         continue;
       }
       partial = normalize(rows, Date.now());
-      if (i === 3 || rows.session) return partial;
+      if (!rule.meter.session || rows.session) return partial;
     }
     if (partial) return partial;
-    throw Error("No meter");
+    const problem = !navigator.onLine
+      ? { code: "offline" }
+      : seen === "page"
+        ? await explain(id, [i, url, false, rule.meter])
+        : { code: seen };
+    throw Object.assign(Error("No meter"), { problem });
   } finally {
     try {
       if (id != null) {
@@ -88,12 +129,16 @@ async function run(reason) {
         let value;
         try {
           value = await collect(i, w.id);
-        } catch {
+        } catch (e) {
+          const problem = {
+            ...(e?.problem || { code: "interrupted" }),
+            at: Date.now(),
+          };
           const saved = (await db.get(String(i)))[i];
           value =
             saved?.viaPage && saved.at >= start
               ? saved
-              : { ...saved, error: true };
+              : { ...saved, error: true, problem };
         }
         if ((await enabledProviders()).includes(i))
           await saveReading(i, value, { done: ++done });
@@ -240,7 +285,7 @@ async function visibleGrok(id) {
         .executeScript({
           target: { tabId: id },
           func: readPage,
-          args: [3, url],
+          args: [3, url, false, rules[3].meter],
           injectImmediately: true,
         })
         .catch(() => []);

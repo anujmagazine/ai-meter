@@ -1,0 +1,14 @@
+{
+  "provider": 3,
+  "samples": [
+    {
+      "name": "English dashboard",
+      "blocks": [
+        "Weekly Limit\n17%\nused\nResets Sun, Dec 21 at 5:24 PM\nAutomations\n17%\nExtra Usage Credits"
+      ],
+      "left": {
+        "week": 83
+      }
+    }
+  ]
+}

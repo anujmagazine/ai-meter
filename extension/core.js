@@ -1,67 +1,10 @@
-const sites = [
-  [
-    "ChatGPT Work",
-    "https://chatgpt.com/settings/usage?tab=overview",
-    "#00856c",
-  ],
-  ["Claude", "https://claude.ai/new#settings/usage", "#c35228"],
-  ["Gemini", "https://gemini.google.com/usage", "#4266dc"],
-  ["Grok", "https://grok.com/?_s=usage", "#504565"],
-  ["Copilot Work", "https://copilot.cloud.microsoft/plugins?auth=2"],
-];
-// Only open the two navigation controls in an extension-created tab.
-function readCopilot(i, url, openPanel) {
-  if (location.href !== url || i !== 4) return null;
-  const nav = document.querySelector(
-    '[role="navigation"][aria-label="Copilot navigation"]',
-  );
-  if (!nav?.querySelector('[aria-label*="Work account" i]')) return null;
-  const visible = (e) => e && e.getBoundingClientRect().width > 0;
-  const meter = document.querySelector(
-    '[role="dialog"] [role="progressbar"][aria-label="Your usage limit"]',
-  );
-  if (visible(meter)) {
-    const panel = meter.closest('[role="dialog"]');
-    const date = panel.innerText.match(
-      /Limits reset on\s+(?:(\d{1,2})\s+([a-z]+)|([a-z]+)\s+(\d{1,2}))(?!\d)(?:[ ,]+(\d{4}))?/i,
-    );
-    const label =
-      panel
-        .querySelector('button[aria-label*="% remaining" i]')
-        ?.getAttribute("aria-label") ||
-      meter.getAttribute("aria-valuetext") ||
-      "";
-    const p = label.match(/(\d+(?:\.\d+)?)%\s+remaining/i);
-    const credits = label.match(/([\d,]+)\s+credits?\b/i);
-    if (!p || +p[1] > 100 || !date) return null;
-    return {
-      monthly: true,
-      day: +(date[1] || date[4]),
-      month: date[2] || date[3],
-      year: +date[5] || null,
-      left: +p[1],
-      credits: credits ? Number(credits[1].replaceAll(",", "")) : null,
-    };
-  }
-  if (!openPanel || document.querySelector('[role="dialog"]')) return null;
-  const menu = nav.querySelector('button[aria-label="Settings and more"]');
-  const usage = [...nav.querySelectorAll('[role="menuitem"]')].find(
-    (e) => visible(e) && e.innerText.trim() === "Usage",
-  );
-  if (usage) {
-    if (!usage.dataset.aiMeterClick) {
-      usage.dataset.aiMeterClick = "1";
-      usage.click();
-    }
-  } else if (
-    visible(menu) &&
-    menu.getAttribute("aria-expanded") !== "true" &&
-    !menu.dataset.aiMeterClick
-  ) {
-    menu.dataset.aiMeterClick = "1";
-    menu.click();
-  }
-  return null;
+// Each file in readers/ adds one provider. Its number is a storage key, so never
+// reuse or reorder numbers.
+const sites = [];
+const rules = [];
+function defineProvider(i, { name, url, ...rule }) {
+  sites[i] = [name, url];
+  rules[i] = rule;
 }
 function monthlyReading(row, at) {
   const month =
@@ -89,9 +32,8 @@ function monthlyReading(row, at) {
   };
 }
 // Self-contained for scripting.executeScript. Only quota values leave the page.
-function readPage(i, url) {
+function readPage(i, url, openPanel, meter) {
   if (location.href !== url) return null;
-  const labels = ["5-hour limit", "current session", "current usage", null];
   const rows = {};
   for (const e of document.querySelectorAll(
     "div,span,p,strong,h3,button,label",
@@ -103,9 +45,9 @@ function readPage(i, url) {
       .trim()
       .toLowerCase();
     const key =
-      label === (i === 1 ? "this week" : "weekly limit")
+      label === meter.week
         ? "week"
-        : label === labels[i]
+        : meter.session && label === meter.session
           ? "session"
           : null;
     if (!key || rows[key]) continue;
@@ -123,7 +65,7 @@ function readPage(i, url) {
       const p = s.match(
         /(?:^|\s)(\d{1,3}(?:\.\d+)?)\s*%\s*(used|left|remaining)?/i,
       );
-      if (!p || +p[1] > 100 || (!p[2] && i !== 1)) break;
+      if (!p || +p[1] > 100 || (!p[2] && !meter.bareIsUsed)) break;
       const left = /left|remaining/i.test(p[2]) ? +p[1] : 100 - p[1];
       const reset = s.match(/Resets\s+([^\n%]{1,55})/i)?.[1]?.trim() || "";
       rows[key] = { left: Math.round(left * 10) / 10, reset };
@@ -131,6 +73,52 @@ function readPage(i, url) {
     }
   }
   return rows.week ? rows : null;
+}
+// Self-contained for scripting.executeScript. Explains a failed read with a fixed
+// code and the page language. It never returns page text.
+function diagnosePage(i, url, openPanel, meter) {
+  const tag = document.documentElement.lang || "";
+  const lang = /^[a-z]{2,3}(-[a-z0-9]{2,8}){0,2}$/i.test(tag) ? tag : "";
+  const say = (code) => ({ code, lang });
+  if (location.href !== url) return say("moved");
+  const some = (selector, test = () => true) =>
+    [...document.querySelectorAll(selector)].some(
+      (e) => e.getBoundingClientRect().width > 0 && test(e),
+    );
+  const text = (e) =>
+    (e.innerText || "")
+      .replace(/[^a-z0-9 -]/gi, "")
+      .trim()
+      .toLowerCase();
+  if (
+    meter.selector
+      ? some(meter.selector)
+      : some(
+          "div,span,p,strong,h3,button,label",
+          (e) => e.childElementCount <= 5 && text(e) === meter.week,
+        )
+  )
+    return say("no_value");
+  if (
+    /^just a moment/i.test(document.title) ||
+    some('iframe[src*="challenges.cloudflare.com"]')
+  )
+    return say("challenge");
+  if (
+    some(
+      'input[type="password"],a[href*="/login"],a[href*="/signin"],a[href*="ServiceLogin"]',
+    ) ||
+    some("a,button", (e) => /^(log|sign) ?in$/.test(text(e)))
+  )
+    return say("signed_out");
+  if (
+    document.readyState === "loading" ||
+    (document.body?.innerText || "").trim().length < 40
+  )
+    return say("loading");
+  if (lang && !/^en\b/i.test(lang)) return say("language");
+  if (meter.account && !some(meter.account)) return say("account");
+  return say("no_label");
 }
 // Dashboard clocks are local to the browser. Relative times are approximate.
 function deadline(raw, now) {
@@ -200,6 +188,15 @@ function normalize(rows, at) {
         idle: key === "session" && !r.reset && r.left === 100,
       };
   }
+  // Keep only the shape of an unreadable reset, such as "9 aaa, 9:99 aa".
+  if (rows.week?.reset && !result.week.end)
+    result.problem = {
+      code: "reset",
+      shape: rows.week.reset
+        .replace(/\p{L}/gu, "a")
+        .replace(/\p{N}/gu, "9")
+        .slice(0, 40),
+    };
   return result;
 }
 function fresh(r, now, period) {
